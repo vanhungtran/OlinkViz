@@ -25,6 +25,7 @@ plot_violin(
   subject_id = NULL,
   show_p_value = FALSE,
   show_significant = FALSE,
+  show_overall = FALSE,
   p_cutoff = 0.05,
   bracket_nudge_y = NULL,
   step_increase = 0.12,
@@ -93,7 +94,10 @@ plot_violin(
 
 - test:
 
-  Statistical test: "wilcox.test" (default) or "t.test".
+  Statistical test: \`"wilcox.test"\` (default), \`"t.test"\`,
+  \`"anova"\`, or \`"kruskal.test"\` (short aliases \`"wilcox"\`,
+  \`"t"\`, and \`"kruskal"\` are also accepted). \`"anova"\` and
+  \`"kruskal.test"\` compute an overall test across \`x\` levels.
 
 - paired:
 
@@ -106,13 +110,21 @@ plot_violin(
 
 - show_p_value:
 
-  Logical; annotate numeric p-values for each pairwise comparison.
-  Requires \`ggpubr\` (default FALSE).
+  Logical; annotate numeric p-values for each pairwise comparison (or
+  the overall test when \`test\` is \`"anova"\` or \`"kruskal.test"\`).
+  Requires \`ggpubr\` (default \`FALSE\`).
 
 - show_significant:
 
   Logical; annotate significance stars (\*, \*\*, \*\*\*) for each
-  pairwise comparison. Requires \`ggpubr\` (default FALSE).
+  pairwise comparison. Requires \`ggpubr\` (default \`FALSE\`).
+
+- show_overall:
+
+  Logical; annotate an overall p-value across \`x\` levels (ANOVA when
+  \`test = "t.test"\` or \`"anova"\`, Kruskal-Wallis when \`test =
+  "wilcox.test"\` or \`"kruskal.test"\`). Requires \`ggpubr\` (default
+  \`FALSE\`).
 
 - p_cutoff:
 

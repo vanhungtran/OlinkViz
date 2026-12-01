@@ -2,7 +2,7 @@
 
 ### *Visualization Toolkit for Olink Proteomics Data*
 
-\
+  
 
 [![Lifecycle:
 experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html)
@@ -11,7 +11,7 @@ experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](h
 MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
 
-\
+  
 
 > 🔬 **Ready-made, publication-quality visualizations for Olink NPX
 > proteomics data — with 11 curated study datasets and an interactive
@@ -31,7 +31,6 @@ that are ready for publication, not drafts you’ll have to polish later.
 Olink data structures out of the box:
 
 ``` r
-
 library(OlinkViz)
 
 # One line to a publication-ready volcano plot — columns are auto-detected
@@ -58,12 +57,34 @@ every plot, and `save_olinkviz(p, "fig2a", width = 89)` exports at the
 exact column width (see [Journal-Size
 Figures](#id_-journal-size-figures)).
 
+## 📊 Automated Dataset Reports
+
+Generate a full styled HTML report for any Olink dataset with one call
+(`generate_report(your_data)`), or browse the pre-built reports for all
+8 bundled cohorts:
+
+- [PROBC Simulated
+  Cohort](https://vanhungtran.github.io/OlinkViz/articles/reports/probc_report.html)
+  · [IRIS Long
+  COVID](https://vanhungtran.github.io/OlinkViz/articles/reports/iris_longcovid_report.html)
+  · [Bansal Baseline
+  (n=57)](https://vanhungtran.github.io/OlinkViz/articles/reports/bansal_baseline57_report.html)
+  · [Bansal
+  Longitudinal](https://vanhungtran.github.io/OlinkViz/articles/reports/bansal_longitudinal_report.html)
+- [BeatMG Myasthenia
+  Gravis](https://vanhungtran.github.io/OlinkViz/articles/reports/beatmg_npx_merged_report.html)
+  · [PCNSL
+  Lymphoma](https://vanhungtran.github.io/OlinkViz/articles/reports/pcnsl_olink_report.html)
+  · [Song 2025
+  Tuberculosis](https://vanhungtran.github.io/OlinkViz/articles/reports/qinfeng_npx_report.html)
+  · [TOFA Down
+  Syndrome](https://vanhungtran.github.io/OlinkViz/articles/reports/tofa_data_report.html)
+
 ------------------------------------------------------------------------
 
 ## 🚀 Install
 
 ``` r
-
 remotes::install_github("vanhungtran/OlinkViz")
 library(OlinkViz)
 ```
@@ -86,7 +107,7 @@ Overview](reference/figures/fig_montage.png)](https://vanhungtran.github.io/Olin
 
 ### Dimensionality Reduction
 
-| PCA | UMAP |
+| PCA (`plot_dim_reduc(type = "pca")`) | UMAP (`plot_dim_reduc(type = "umap")`) |
 |:--:|:--:|
 | [![PCA](reference/figures/fig_pca.png)](https://vanhungtran.github.io/OlinkViz/man/figures/fig_pca.png) | [![UMAP](reference/figures/fig_umap.png)](https://vanhungtran.github.io/OlinkViz/man/figures/fig_umap.png) |
 | *Linear projection with visit ellipses — BeatMG* | *Non-linear manifold projection — BeatMG* |
@@ -120,27 +141,41 @@ Demo](reference/figures/fig_timeseries.png)](https://vanhungtran.github.io/Olink
 
 ## ✅ Quality Control & Biomarker Performance
 
-Three checks that belong in every Olink analysis, shown here on the
-simulated `probc` dataset: sample QC (median NPX versus IQR, outliers
-flagged, optional colouring by plate), assay detectability (percent of
-samples above the limit of detection) and single-protein ROC curves with
-DeLong confidence intervals.
+Four core checks shown on the simulated `probc` cohort: sample QC
+(median NPX versus IQR with outlier flagging), assay detectability
+(percent of samples above LOD), plate-level median distributions
+([`plot_plate_qc()`](https://vanhungtran.github.io/OlinkViz/reference/plot_plate_qc.md)),
+and ROC curves with 95% CI shading and paired DeLong tests
+([`plot_roc()`](https://vanhungtran.github.io/OlinkViz/reference/plot_roc.md)).
+See the full walkthrough in [Plots Generated from the Simulated Dataset
+(PROBC)](https://vanhungtran.github.io/OlinkViz/articles/plots_using_simulated_data.html).
 
-| Sample QC | Assay Detectability |
+[![Sample QC and Assay
+Detectability](reference/figures/fig_qc_lod.png)](https://vanhungtran.github.io/OlinkViz/man/figures/fig_qc_lod.png)
+
+*[`plot_qc()`](https://vanhungtran.github.io/OlinkViz/reference/plot_qc.md) +
+[`plot_lod()`](https://vanhungtran.github.io/OlinkViz/reference/plot_lod.md)
+combined with
+[`olinkviz_combine()`](https://vanhungtran.github.io/OlinkViz/reference/olinkviz_combine.md)
+using a compact bottom legend*
+
+| Plate QC | ROC Curves (95% CI & DeLong Test) |
 |:--:|:--:|
-| [![Sample QC](reference/figures/fig_qc.png)](https://vanhungtran.github.io/OlinkViz/man/figures/fig_qc.png) | [![Detectability](reference/figures/fig_lod.png)](https://vanhungtran.github.io/OlinkViz/man/figures/fig_lod.png) |
-| *[`plot_qc()`](https://vanhungtran.github.io/OlinkViz/reference/plot_qc.md): median vs IQR per sample, outliers beyond 2.5 SD labelled* | *[`plot_lod()`](https://vanhungtran.github.io/OlinkViz/reference/plot_lod.md): assays below 75 percent above LOD labelled* |
-
-| Single-Protein ROC |
-|:--:|
-| [![ROC](reference/figures/fig_roc.png)](https://vanhungtran.github.io/OlinkViz/man/figures/fig_roc.png) |
-| *[`plot_roc()`](https://vanhungtran.github.io/OlinkViz/reference/plot_roc.md): AUC and 95 percent CI in the legend* |
+| [![Plate QC](reference/figures/fig_plate_qc.png)](https://vanhungtran.github.io/OlinkViz/man/figures/fig_plate_qc.png) | [![ROC](reference/figures/fig_roc.png)](https://vanhungtran.github.io/OlinkViz/man/figures/fig_roc.png) |
+| *[`plot_plate_qc()`](https://vanhungtran.github.io/OlinkViz/reference/plot_plate_qc.md): sample median NPX by plate and panel* | *[`plot_roc()`](https://vanhungtran.github.io/OlinkViz/reference/plot_roc.md): 95% CI ribbons and paired DeLong p-values* |
 
 ``` r
+p_qc  <- plot_qc(probc, color_by = "PlateID", sd_cutoff = 2.5)
+p_lod <- plot_lod(probc, threshold = 75)
+olinkviz_combine(p_qc, p_lod, journal = "nature") &
+  ggplot2::theme(legend.position = "bottom", legend.box = "horizontal")
 
-plot_qc(probc, color_by = "PlateID", sd_cutoff = 2.5)
-plot_lod(probc, threshold = 75)
-plot_roc(probc[probc$Timepoint == 1, ], assays = c("IL6", "TNF", "IL8"), group = "Project")
+plot_plate_qc(probc)
+
+base <- probc[probc$Timepoint == 1, ]
+plot_roc(base, assays = c("IL6", "TNF", "CXCL12"), group = "Project",
+         add_ci = TRUE, boot_n = 100, show_direction = TRUE,
+         compare = TRUE, compare_method = "delong", palette = "okabe_ito")
 ```
 
 ------------------------------------------------------------------------
@@ -164,7 +199,6 @@ figure](reference/figures/fig_journal_size.png)](https://vanhungtran.github.io/O
 per-subject means (FDR), and a boxplot — simulated `probc`*
 
 ``` r
-
 old <- olinkviz_options(base_size = 7, axes = "l")   # 7 pt text, left + bottom axes
 p <- plot_boxplot(probc, assay = "IL6", group = "Project")
 save_olinkviz(p, "il6_boxplot", width = 89, height = 70)   # one column, PDF + PNG
@@ -339,26 +373,25 @@ or step through the code in the
 
 ## 📦 Bundled Datasets
 
-11 curated Olink datasets from published studies are bundled with the
-package:
+12 curated Olink datasets from published studies and simulated cohorts
+are bundled with the package:
 
-| Dataset | Study | Proteins | Samples | Description |
-|----|----|:--:|:--:|----|
-| `iris_longcovid` | IRIS — [10.5281/zenodo.13363117](https://doi.org/10.5281/zenodo.13363117) | 180 | ~2,300 | Long COVID (7 time points) |
-| `bansal_baseline57` | Bansal — [10.1038/s43856-026-01541-6](https://doi.org/10.1038/s43856-026-01541-6) | 182 | 57 | Long COVID baseline |
-| `bansal_longitudinal` | Bansal — [10.1038/s43856-026-01541-6](https://doi.org/10.1038/s43856-026-01541-6) | 182 | 34 | Long COVID paired longitudinal |
-| `bansal_univariate` | Bansal — [10.1038/s43856-026-01541-6](https://doi.org/10.1038/s43856-026-01541-6) | 182 | — | Per-protein Wilcoxon results |
-| `beatmg_npx` | BeatMG — [10.1212/WNL.0000000000013121](https://doi.org/10.1212/WNL.0000000000013121) | 738 | ~2,000 | Myasthenia Gravis NPX |
-| `beatmg_npx_merged` | BeatMG — [10.1212/WNL.0000000000013121](https://doi.org/10.1212/WNL.0000000000013121) | 738 | ~2,000 | MG NPX + demographics |
-| `beatmg_demo` | BeatMG — [10.1212/WNL.0000000000013121](https://doi.org/10.1212/WNL.0000000000013121) | — | 52 | MG clinical variables |
-| `pcnsl_olink` | PCNSL — [10.5281/zenodo.20815686](https://doi.org/10.5281/zenodo.20815686) | 1,007 | 172 | Primary CNS lymphoma |
-| `qinfeng_npx` | Song 2025 — [10.1007/s00011-025-02020-9](https://doi.org/10.1007/s00011-025-02020-9) | 92 | 66 | Tuberculosis biomarkers |
-| `tofa_data` | TOFA — [10.7554/elife.99323](https://doi.org/10.7554/elife.99323) | Multiple | — | Down Syndrome NPX |
-| `tofa_dictionary` | TOFA — [10.7554/elife.99323](https://doi.org/10.7554/elife.99323) | — | — | TOFA variable dictionary |
-| `probc` | Simulated cohort (PROBC) | 184 | 192 | Simulated 2-group longitudinal NPX |
+| Dataset | Study | Proteins | Samples | Description | Automated Report |
+|----|----|:--:|:--:|----|----|
+| `iris_longcovid` | IRIS — [10.5281/zenodo.13363117](https://doi.org/10.5281/zenodo.13363117) | 180 | ~2,300 | Long COVID (7 time points) | [HTML Report](https://vanhungtran.github.io/OlinkViz/articles/reports/iris_longcovid_report.html) |
+| `bansal_baseline57` | Bansal — [10.1038/s43856-026-01541-6](https://doi.org/10.1038/s43856-026-01541-6) | 182 | 57 | Long COVID baseline | [HTML Report](https://vanhungtran.github.io/OlinkViz/articles/reports/bansal_baseline57_report.html) |
+| `bansal_longitudinal` | Bansal — [10.1038/s43856-026-01541-6](https://doi.org/10.1038/s43856-026-01541-6) | 182 | 34 | Long COVID paired longitudinal | [HTML Report](https://vanhungtran.github.io/OlinkViz/articles/reports/bansal_longitudinal_report.html) |
+| `bansal_univariate` | Bansal — [10.1038/s43856-026-01541-6](https://doi.org/10.1038/s43856-026-01541-6) | 182 | — | Per-protein Wilcoxon results | — |
+| `beatmg_npx` | BeatMG — [10.1212/WNL.0000000000013121](https://doi.org/10.1212/WNL.0000000000013121) | 738 | ~2,000 | Myasthenia Gravis NPX | [HTML Report](https://vanhungtran.github.io/OlinkViz/articles/reports/beatmg_npx_merged_report.html) |
+| `beatmg_npx_merged` | BeatMG — [10.1212/WNL.0000000000013121](https://doi.org/10.1212/WNL.0000000000013121) | 738 | ~2,000 | MG NPX + demographics | [HTML Report](https://vanhungtran.github.io/OlinkViz/articles/reports/beatmg_npx_merged_report.html) |
+| `beatmg_demo` | BeatMG — [10.1212/WNL.0000000000013121](https://doi.org/10.1212/WNL.0000000000013121) | — | 52 | MG clinical variables | — |
+| `pcnsl_olink` | PCNSL — [10.5281/zenodo.20815686](https://doi.org/10.5281/zenodo.20815686) | 1,007 | 172 | Primary CNS lymphoma | [HTML Report](https://vanhungtran.github.io/OlinkViz/articles/reports/pcnsl_olink_report.html) |
+| `qinfeng_npx` | Song 2025 — [10.1007/s00011-025-02020-9](https://doi.org/10.1007/s00011-025-02020-9) | 92 | 66 | Tuberculosis biomarkers | [HTML Report](https://vanhungtran.github.io/OlinkViz/articles/reports/qinfeng_npx_report.html) |
+| `tofa_data` | TOFA — [10.7554/elife.99323](https://doi.org/10.7554/elife.99323) | Multiple | — | Down Syndrome NPX | [HTML Report](https://vanhungtran.github.io/OlinkViz/articles/reports/tofa_data_report.html) |
+| `tofa_dictionary` | TOFA — [10.7554/elife.99323](https://doi.org/10.7554/elife.99323) | — | — | TOFA variable dictionary | — |
+| `probc` | Simulated cohort (PROBC) | 184 | 192 | Simulated 2-group longitudinal NPX | [HTML Report](https://vanhungtran.github.io/OlinkViz/articles/reports/probc_report.html) |
 
 ``` r
-
 data(package = "OlinkViz")   # list all datasets
 ?iris_longcovid               # dataset documentation
 ```
@@ -376,10 +409,10 @@ data(package = "OlinkViz")   # list all datasets
 | [`olinkviz_options()`](https://vanhungtran.github.io/OlinkViz/reference/olinkviz_options.md) | Set the text size and axis style of every plot, e.g. `base_size = 7` for a journal column |
 | [`save_olinkviz()`](https://vanhungtran.github.io/OlinkViz/reference/save_olinkviz.md) | Save a plot at an exact physical size (mm, cm or in) as PDF, PNG, SVG and/or TIFF |
 | [`olinkviz_palette()`](https://vanhungtran.github.io/OlinkViz/reference/olinkviz_palette.md) | Colorblind-friendly categorical palette (Dark2 + interpolation) |
+| [`generate_report()`](https://vanhungtran.github.io/OlinkViz/reference/generate_report.md) | Render a full styled HTML report (QC, DE, ROC, longitudinal, pathways) for any dataset |
 | [`run_shiny()`](https://vanhungtran.github.io/OlinkViz/reference/run_shiny.md) | Launch interactive Shiny dashboard |
 
 ``` r
-
 # Validate your data
 validate_npx(my_data)
 
@@ -393,7 +426,6 @@ long <- to_long(wide, id_cols = "SampleID")
 ## 🖥️ Interactive Shiny App
 
 ``` r
-
 OlinkViz::run_shiny()
 ```
 
@@ -410,6 +442,10 @@ OlinkViz::run_shiny()
 | Vignette | What you’ll learn |
 |----|----|
 | [Getting Started](https://vanhungtran.github.io/OlinkViz/articles/OlinkViz.html) | Installation, first plots, data utilities, complete workflow |
+| [Simulated Cohort Workflow (PROBC)](https://vanhungtran.github.io/OlinkViz/articles/plots_using_simulated_data.html) | Full QC, ordination, longitudinal trajectories, LMM, DE, correlation, and ROC with CI & DeLong tests on `probc` |
+| [All Plots on One Dataset](https://vanhungtran.github.io/OlinkViz/articles/all_plots_one_dataset.html) | Every `plot_*()` function demonstrated side-by-side on a single dataset |
+| [Biomarker Discovery](https://vanhungtran.github.io/OlinkViz/articles/biomarker_discovery.html) | Multi-cohort biomarker prioritization, replication, and ROC panel evaluation |
+| [Journal-Size Figures](https://vanhungtran.github.io/OlinkViz/articles/journal_figures.html) | Multi-panel layouts, exact column widths, font/line preflight checks, and vector export |
 
 ------------------------------------------------------------------------
 
@@ -446,9 +482,9 @@ MIT © 2025 Lucas VHH TRAN. See
 
 ------------------------------------------------------------------------
 
-\
-*Built with 🧬 and 📊 for the Olink proteomics community.*\
-\
+  
+*Built with 🧬 and 📊 for the Olink proteomics community.*  
+  
 
 # Package index
 
@@ -481,7 +517,7 @@ cross-cohort comparisons
 
 ## Dimensionality Reduction
 
-PCA, UMAP, t-SNE, and heatmap projections
+PCA, UMAP, t-SNE, variance partitioning, and heatmap projections
 
 - [`plot_dim_reduc()`](https://vanhungtran.github.io/OlinkViz/reference/plot_dim_reduc.md)
   : Plot one or more dimensionality reductions of an OlinkExperiment
@@ -491,6 +527,8 @@ PCA, UMAP, t-SNE, and heatmap projections
   : PCA scree plot (variance explained)
 - [`plot_loadings()`](https://vanhungtran.github.io/OlinkViz/reference/plot_loadings.md)
   : PCA loadings plot
+- [`plot_variance_partition()`](https://vanhungtran.github.io/OlinkViz/reference/plot_variance_partition.md)
+  : Variance partitioning analysis across metadata factors
 
 ## Single-Protein & Longitudinal
 
@@ -513,13 +551,15 @@ Boxplots, trajectories, mean profiles, and mixed-model plots
 
 ## Quality Control
 
-Sample QC, assay detectability (LOD), plate distributions, and bridge
-diagnostics
+Sample QC, assay detectability (LOD), normality, plate distributions,
+and bridge diagnostics
 
 - [`plot_qc()`](https://vanhungtran.github.io/OlinkViz/reference/plot_qc.md)
   : Sample QC plot: median NPX versus interquartile range
 - [`plot_lod()`](https://vanhungtran.github.io/OlinkViz/reference/plot_lod.md)
   : Assay detectability: percent of samples above the limit of detection
+- [`plot_normality()`](https://vanhungtran.github.io/OlinkViz/reference/plot_normality.md)
+  : Shapiro-Wilk normality check across assays
 - [`plot_bridge()`](https://vanhungtran.github.io/OlinkViz/reference/plot_bridge.md)
   : Bridge sample comparison plot (Bland-Altman or scatter)
 - [`plot_plate_qc()`](https://vanhungtran.github.io/OlinkViz/reference/plot_plate_qc.md)
@@ -531,6 +571,22 @@ ROC curves of individual proteins with AUC and confidence interval
 
 - [`plot_roc()`](https://vanhungtran.github.io/OlinkViz/reference/plot_roc.md)
   : ROC curves for one or more proteins
+
+## Association, LOD, and prediction
+
+Per-assay association, LOD sensitivity, and cross-validated
+discrimination
+
+- [`olink_modelling_checklist`](https://vanhungtran.github.io/OlinkViz/reference/olink_modelling_checklist.md)
+  : Olink NPX modelling checklist
+- [`olink_associate()`](https://vanhungtran.github.io/OlinkViz/reference/olink_associate.md)
+  : Per-assay association of NPX with an outcome
+- [`olink_lod_summary()`](https://vanhungtran.github.io/OlinkViz/reference/olink_lod_summary.md)
+  : Per-assay percent of values below the limit of detection
+- [`olink_lod_sensitivity()`](https://vanhungtran.github.io/OlinkViz/reference/olink_lod_sensitivity.md)
+  : LOD sensitivity: OLS, rank, and Tobit for flagged assays
+- [`olink_predict_cv()`](https://vanhungtran.github.io/OlinkViz/reference/olink_predict_cv.md)
+  : Stratified CV AUC for clinical baseline vs clinical + proteins
 
 ## Multi-Protein Survey
 
@@ -551,6 +607,11 @@ STRING protein-protein interaction and pathway networks
   : STRING protein-protein interaction network
 - [`plot_pathway_network()`](https://vanhungtran.github.io/OlinkViz/reference/plot_pathway_network.md)
   : Top up-regulated proteins and their pathway network
+- [`plot_circos()`](https://vanhungtran.github.io/OlinkViz/reference/plot_circos.md)
+  : Circular chord (Circos) plot of protein correlations or pathway
+  links
+- [`plot_wgcna()`](https://vanhungtran.github.io/OlinkViz/reference/plot_wgcna.md)
+  : Weighted co-expression module analysis (WGCNA) for Olink data
 
 ## Data Utilities
 
@@ -562,6 +623,8 @@ Validate, pivot, and explore NPX data
   : Pivot long-format NPX data to wide format
 - [`to_long()`](https://vanhungtran.github.io/OlinkViz/reference/to_long.md)
   : Pivot wide-format data to long format
+- [`generate_report()`](https://vanhungtran.github.io/OlinkViz/reference/generate_report.md)
+  : Generate a full HTML analysis report for an Olink dataset
 
 ## Journal Specifications
 

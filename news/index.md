@@ -11,6 +11,22 @@ assay that newer Olink panels call CXCL8).
 
 ### New features
 
+- New modelling helpers grounded in Olink NPX good practice (LOD QC,
+  association vs prediction claim separation):
+  - [`olink_lod_summary()`](https://vanhungtran.github.io/OlinkViz/reference/olink_lod_summary.md)
+    — per-assay percent below LOD with a study-chosen flag threshold
+    (default 25 percent below).
+  - [`olink_lod_sensitivity()`](https://vanhungtran.github.io/OlinkViz/reference/olink_lod_sensitivity.md)
+    — OLS, rank-based, and Tobit (via `survival`) fits for assays with
+    heavy left-censoring.
+  - [`olink_associate()`](https://vanhungtran.github.io/OlinkViz/reference/olink_associate.md)
+    — per-assay outcome models with effect per 1 SD NPX, optional
+    covariates, and BH-FDR across the panel.
+  - [`olink_predict_cv()`](https://vanhungtran.github.io/OlinkViz/reference/olink_predict_cv.md)
+    — stratified CV AUC for a clinical-only baseline versus clinical +
+    protein(s), with train-fold-only scaling (no pre-split SMOTE).
+  - [`?olink_modelling_checklist`](https://vanhungtran.github.io/OlinkViz/reference/olink_modelling_checklist.md)
+    — short association / prediction / nomination checklist.
 - New `OlinkExperiment` S4 class for representing Olink proteomics data,
   designed to mirror the `SingleCellExperiment` package
   (github.com/drisso/SingleCellExperiment). Rows are proteins, columns

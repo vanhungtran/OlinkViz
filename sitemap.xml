@@ -22,6 +22,7 @@
 <url><loc>https://vanhungtran.github.io/OlinkViz/reference/beatmg_npx_merged.html</loc></url>
 <url><loc>https://vanhungtran.github.io/OlinkViz/reference/combine.html</loc></url>
 <url><loc>https://vanhungtran.github.io/OlinkViz/reference/enrich_pathways.html</loc></url>
+<url><loc>https://vanhungtran.github.io/OlinkViz/reference/generate_report.html</loc></url>
 <url><loc>https://vanhungtran.github.io/OlinkViz/reference/index.html</loc></url>
 <url><loc>https://vanhungtran.github.io/OlinkViz/reference/internals.html</loc></url>
 <url><loc>https://vanhungtran.github.io/OlinkViz/reference/iris_longcovid.html</loc></url>
@@ -47,6 +48,11 @@
 <url><loc>https://vanhungtran.github.io/OlinkViz/reference/olinkviz_palette.html</loc></url>
 <url><loc>https://vanhungtran.github.io/OlinkViz/reference/olinkviz_palettes.html</loc></url>
 <url><loc>https://vanhungtran.github.io/OlinkViz/reference/olinkviz_preflight.html</loc></url>
+<url><loc>https://vanhungtran.github.io/OlinkViz/reference/olink_associate.html</loc></url>
+<url><loc>https://vanhungtran.github.io/OlinkViz/reference/olink_lod_sensitivity.html</loc></url>
+<url><loc>https://vanhungtran.github.io/OlinkViz/reference/olink_lod_summary.html</loc></url>
+<url><loc>https://vanhungtran.github.io/OlinkViz/reference/olink_modelling_checklist.html</loc></url>
+<url><loc>https://vanhungtran.github.io/OlinkViz/reference/olink_predict_cv.html</loc></url>
 <url><loc>https://vanhungtran.github.io/OlinkViz/reference/pal_jewel.html</loc></url>
 <url><loc>https://vanhungtran.github.io/OlinkViz/reference/pal_okabe_ito.html</loc></url>
 <url><loc>https://vanhungtran.github.io/OlinkViz/reference/pal_redcap.html</loc></url>
@@ -55,6 +61,7 @@
 <url><loc>https://vanhungtran.github.io/OlinkViz/reference/pcnsl_olink.html</loc></url>
 <url><loc>https://vanhungtran.github.io/OlinkViz/reference/plot_boxplot.html</loc></url>
 <url><loc>https://vanhungtran.github.io/OlinkViz/reference/plot_bridge.html</loc></url>
+<url><loc>https://vanhungtran.github.io/OlinkViz/reference/plot_circos.html</loc></url>
 <url><loc>https://vanhungtran.github.io/OlinkViz/reference/plot_concordance.html</loc></url>
 <url><loc>https://vanhungtran.github.io/OlinkViz/reference/plot_corr.html</loc></url>
 <url><loc>https://vanhungtran.github.io/OlinkViz/reference/plot_corr_triangle.html</loc></url>
@@ -68,6 +75,7 @@
 <url><loc>https://vanhungtran.github.io/OlinkViz/reference/plot_ma.html</loc></url>
 <url><loc>https://vanhungtran.github.io/OlinkViz/reference/plot_mean_profile.html</loc></url>
 <url><loc>https://vanhungtran.github.io/OlinkViz/reference/plot_network.html</loc></url>
+<url><loc>https://vanhungtran.github.io/OlinkViz/reference/plot_normality.html</loc></url>
 <url><loc>https://vanhungtran.github.io/OlinkViz/reference/plot_pathway_network.html</loc></url>
 <url><loc>https://vanhungtran.github.io/OlinkViz/reference/plot_plate_qc.html</loc></url>
 <url><loc>https://vanhungtran.github.io/OlinkViz/reference/plot_qc.html</loc></url>
@@ -77,8 +85,10 @@
 <url><loc>https://vanhungtran.github.io/OlinkViz/reference/plot_spaghetti.html</loc></url>
 <url><loc>https://vanhungtran.github.io/OlinkViz/reference/plot_trajectory.html</loc></url>
 <url><loc>https://vanhungtran.github.io/OlinkViz/reference/plot_upset.html</loc></url>
+<url><loc>https://vanhungtran.github.io/OlinkViz/reference/plot_variance_partition.html</loc></url>
 <url><loc>https://vanhungtran.github.io/OlinkViz/reference/plot_violin.html</loc></url>
 <url><loc>https://vanhungtran.github.io/OlinkViz/reference/plot_volcano.html</loc></url>
+<url><loc>https://vanhungtran.github.io/OlinkViz/reference/plot_wgcna.html</loc></url>
 <url><loc>https://vanhungtran.github.io/OlinkViz/reference/probc.html</loc></url>
 <url><loc>https://vanhungtran.github.io/OlinkViz/reference/qinfeng_npx.html</loc></url>
 <url><loc>https://vanhungtran.github.io/OlinkViz/reference/reducedDims.html</loc></url>

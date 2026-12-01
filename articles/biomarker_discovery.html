@@ -21,7 +21,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">OlinkViz</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -88,7 +88,7 @@
                         <h4 data-toc-skip class="author">OlinkViz
 Authors</h4>
             
-            <h4 data-toc-skip class="date">2026-11-17</h4>
+            <h4 data-toc-skip class="date">2026-12-01</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/vanhungtran/OlinkViz/blob/HEAD/vignettes/biomarker_discovery.Rmd" class="external-link"><code>vignettes/biomarker_discovery.Rmd</code></a></small>
       <div class="d-none name"><code>biomarker_discovery.Rmd</code></div>
@@ -556,7 +556,14 @@ biologically essential</td>
 <span>    mean_npx       <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">NPX</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
 <span>    cv             <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html" class="external-link">sd</a></span><span class="op">(</span><span class="va">NPX</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">NPX</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>    .groups <span class="op">=</span> <span class="st">"drop"</span></span>
-<span>  <span class="op">)</span></span></code></pre></div>
+<span>  <span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Package helper (flags assays with &gt;25% below LOD by default)</span></span>
+<span><span class="va">lod_tab</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/olink_lod_summary.html">olink_lod_summary</a></span><span class="op">(</span><span class="va">my_data</span>, threshold <span class="op">=</span> <span class="fl">25</span><span class="op">)</span></span>
+<span><span class="va">flagged</span> <span class="op">&lt;-</span> <span class="va">lod_tab</span><span class="op">$</span><span class="va">Assay</span><span class="op">[</span><span class="va">lod_tab</span><span class="op">$</span><span class="va">flagged</span><span class="op">]</span></span>
+<span><span class="co"># For flagged assays: OLS vs rank vs Tobit</span></span>
+<span><span class="co"># olink_lod_sensitivity(my_data, assays = flagged, exposure = "EASI",</span></span>
+<span><span class="co">#                       covariates = c("Age", "Sex", "BMI"))</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level3">
@@ -663,6 +670,70 @@ where they matter most.</p>
 <h2 id="statistical-analysis">4. Statistical Analysis<a class="anchor" aria-label="anchor" href="#statistical-analysis"></a>
 </h2>
 <div class="section level3">
+<h3 id="association-prediction-and-nomination-are-different-jobs">4.0 Association, prediction, and nomination are different jobs<a class="anchor" aria-label="anchor" href="#association-prediction-and-nomination-are-different-jobs"></a>
+</h3>
+<p>Keep these separate in code, tables, and claims (see
+<code><a href="../reference/olink_modelling_checklist.html">?olink_modelling_checklist</a></code>):</p>
+<table class="table">
+<colgroup>
+<col width="25%">
+<col width="25%">
+<col width="25%">
+<col width="25%">
+</colgroup>
+<thead><tr class="header">
+<th>Job</th>
+<th>Question</th>
+<th>OlinkViz helper</th>
+<th>Do not claim</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><strong>Association</strong></td>
+<td>Does NPX track the outcome after confounders?</td>
+<td>
+<code><a href="../reference/olink_associate.html">olink_associate()</a></code> (effect per 1 SD NPX, FDR)</td>
+<td>“Selected by ML, therefore associated”</td>
+</tr>
+<tr class="even">
+<td><strong>Prediction</strong></td>
+<td>Does the proteome improve discrimination vs clinical
+covariates?</td>
+<td>
+<code><a href="../reference/olink_predict_cv.html">olink_predict_cv()</a></code> (stratified CV, clinical baseline
+first)</td>
+<td>That AUC proves mechanism</td>
+</tr>
+<tr class="odd">
+<td><strong>Nomination / FS</strong></td>
+<td>Which proteins recur across selectors?</td>
+<td>Votes / stability (external tools)</td>
+<td>That votes are adjusted effects</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Association screen: OR/β per 1 SD NPX, BH-FDR across the panel</span></span>
+<span><span class="va">assoc</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/olink_associate.html">olink_associate</a></span><span class="op">(</span></span>
+<span>  <span class="va">my_data</span>, outcome <span class="op">=</span> <span class="st">"Group"</span>,</span>
+<span>  covariates <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Age"</span>, <span class="st">"Sex"</span>, <span class="st">"BMI"</span><span class="op">)</span>,</span>
+<span>  family <span class="op">=</span> <span class="st">"binomial"</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Prediction: clinical baseline, then clinical + proteins (train-only scaling)</span></span>
+<span><span class="va">cv</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/olink_predict_cv.html">olink_predict_cv</a></span><span class="op">(</span></span>
+<span>  <span class="va">my_data</span>, outcome <span class="op">=</span> <span class="st">"Group"</span>,</span>
+<span>  clinical <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Age"</span>, <span class="st">"Sex"</span>, <span class="st">"BMI"</span><span class="op">)</span>,</span>
+<span>  proteins <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">assoc</span><span class="op">$</span><span class="va">assay</span>, <span class="fl">5</span><span class="op">)</span>,</span>
+<span>  folds <span class="op">=</span> <span class="fl">5</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">cv</span><span class="op">$</span><span class="va">summary</span></span></code></pre></div>
+<p>Split (or define CV folds) <strong>before</strong> imputation,
+scaling, correlation filters, SMOTE, or feature selection. Synthetic
+oversampling before the split can put neighbours in both train and test
+and inflate AUC.</p>
+</div>
+<div class="section level3">
 <h3 id="choosing-the-right-test">4.1 Choosing the Right Test<a class="anchor" aria-label="anchor" href="#choosing-the-right-test"></a>
 </h3>
 <table class="table">
@@ -716,7 +787,7 @@ for Olink differential expression. By borrowing variance information
 across all proteins on the panel, limma produces stable variance
 estimates even when n per group is small — a common scenario in Olink
 studies where n = 10–30 per group is typical.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://bioinf.wehi.edu.au/limma/" class="external-link">limma</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Prepare wide matrix: rows = proteins, columns = samples</span></span>
@@ -882,7 +953,11 @@ cross-validation</strong>:</p>
   │   └─ Hyperparameter tuning
   └─ Evaluate on held-out outer fold
 → Report mean ± SD of outer-fold AUC</code></pre>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<p>For a clinical-baseline check without a full nested selector,
+<code><a href="../reference/olink_predict_cv.html">olink_predict_cv()</a></code> runs stratified folds, scales continuous
+predictors on the training fold only, and reports ΔAUC versus clinical
+covariates alone.</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/topepo/caret/" class="external-link">caret</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">ctrl</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/caret/man/trainControl.html" class="external-link">trainControl</a></span><span class="op">(</span></span>
@@ -989,7 +1064,7 @@ outperforms any single marker.</p>
 (higher in disease) or −1 (lower in disease), then sum across the
 signature. This approach is simple, requires no model training, and is
 used in the OlinkViz paper-inspired workflows:</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Step 1: Determine direction from univariate AUC</span></span>
 <span><span class="va">prot_direction</span> <span class="op">&lt;-</span> <span class="va">bansal_baseline57</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">`Long_COVID status`</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Healthy"</span>, <span class="st">"Long COVID"</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
@@ -1020,7 +1095,7 @@ used in the OlinkViz paper-inspired workflows:</p>
 </h4>
 <p>Use coefficients from a fitted model (lasso, elastic net, or logistic
 regression) as weights:</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sig_data</span> <span class="op">&lt;-</span> <span class="va">wide_matrix</span><span class="op">[</span>, <span class="va">signature_proteins</span><span class="op">]</span></span>
 <span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm</a></span><span class="op">(</span><span class="va">group_labels</span> <span class="op">~</span> <span class="va">.</span>, data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="va">sig_data</span><span class="op">)</span>, family <span class="op">=</span> <span class="va">binomial</span><span class="op">)</span></span>
 <span><span class="va">composite_score</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict</a></span><span class="op">(</span><span class="va">fit</span>, newdata <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="va">sig_data</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"link"</span><span class="op">)</span></span></code></pre></div>
@@ -1041,7 +1116,7 @@ labels, but loses directionality — the sign of PC1 is arbitrary.</p>
 with DeLong 95% CIs and optional bootstrap sensitivity ribbons
 (<code>add_ci = TRUE</code>,
 <code>smooth_method = "binormal"</code>):</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://xrobin.github.io/pROC/" class="external-link">pROC</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Multi-protein smoothed ROC curves with 95% bootstrap sensitivity ribbons</span></span>
@@ -1076,7 +1151,7 @@ Explicit statement if the threshold was optimized on the evaluation data
 </h3>
 <p>OlinkViz provides <code><a href="../reference/enrich_pathways.html">enrich_pathways()</a></code>, a wrapper around
 gProfiler2 supporting GO, KEGG, Reactome, and WikiPathways:</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">de_proteins</span> <span class="op">&lt;-</span> <span class="va">discovery_results</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">p.value</span> <span class="op">&lt;</span> <span class="fl">0.05</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/pull.html" class="external-link">pull</a></span><span class="op">(</span><span class="va">Assay</span><span class="op">)</span></span>
@@ -1102,7 +1177,7 @@ appear?”.</p>
 <div class="section level3">
 <h3 id="protein-protein-interaction-networks">7.2 Protein-Protein Interaction Networks<a class="anchor" aria-label="anchor" href="#protein-protein-interaction-networks"></a>
 </h3>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># STRING PPI network</span></span>
 <span><span class="fu"><a href="../reference/plot_network.html">plot_network</a></span><span class="op">(</span><span class="va">de_proteins</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">30</span><span class="op">]</span>, required_score <span class="op">=</span> <span class="fl">500</span><span class="op">)</span></span>
 <span></span>
@@ -1269,7 +1344,7 @@ bridging</strong></td>
 <div class="section level2">
 <h2 id="practical-workflow">10. Practical Workflow<a class="anchor" aria-label="anchor" href="#practical-workflow"></a>
 </h2>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/vanhungtran/OlinkViz" class="external-link">OlinkViz</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
@@ -1371,7 +1446,7 @@ analysis workflows using the bundled datasets.</p></li>
 <div class="section level2">
 <h2 id="session-info">Session Info<a class="anchor" aria-label="anchor" href="#session-info"></a>
 </h2>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html" class="external-link">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt; R version 4.6.1 (2026-06-24 ucrt)</span></span>
 <span><span class="co">#&gt; Platform: x86_64-w64-mingw32/x64</span></span>

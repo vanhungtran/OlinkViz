@@ -42,5 +42,5 @@ show(oe)
 #> colData names(2): SampleID Group
 #> reducedDimNames(0):
 objectVersion(oe)
-#> [1] '0.1.1'
+#> [1] '0.1.2'
 ```

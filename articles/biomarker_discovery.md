@@ -117,7 +117,6 @@ distinct purpose and uses progressively stricter statistical thresholds:
 - **Output**: A ranked candidate list of 15–50 proteins.
 
 ``` r
-
 # Phase 1 discovery with OlinkViz
 library(OlinkViz)
 library(dplyr)
@@ -167,7 +166,6 @@ plot_volcano(discovery_results, title = "Phase 1: Discovery")
 - **Output**: A refined list of 5–15 proteins.
 
 ``` r
-
 # Phase 2 runs on an independent dataset
 candidates_verified <- candidates %>%
   mutate(p_adj = p.adjust(p.value, method = "BH")) %>%
@@ -242,7 +240,6 @@ Batch effects, whether from plates, reagent lots, or run order, are the
 \#1 cause of false discoveries.
 
 ``` r
-
 # PCA colored by potential sources of unwanted variation
 plot_dim_reduc(my_data, type = "pca", color = "Plate")
 plot_dim_reduc(my_data, type = "pca", color = "Panel")
@@ -258,7 +255,6 @@ plot_corr(my_data, method = "spearman", top_n = 50)
 #### 3.2.2 Sample-Level QC
 
 ``` r
-
 sample_qc <- my_data %>%
   group_by(SampleID) %>%
   summarise(
@@ -289,7 +285,6 @@ handling:
 | **\<20%** | Retain with standard handling |
 
 ``` r
-
 protein_qc <- my_data %>%
   group_by(Assay) %>%
   summarise(
@@ -299,6 +294,13 @@ protein_qc <- my_data %>%
     cv             = sd(NPX, na.rm = TRUE) / abs(mean(NPX, na.rm = TRUE)),
     .groups = "drop"
   )
+
+# Package helper (flags assays with >25% below LOD by default)
+lod_tab <- olink_lod_summary(my_data, threshold = 25)
+flagged <- lod_tab$Assay[lod_tab$flagged]
+# For flagged assays: OLS vs rank vs Tobit
+# olink_lod_sensitivity(my_data, assays = flagged, exposure = "EASI",
+#                       covariates = c("Age", "Sex", "BMI"))
 ```
 
 ### 3.3 Normalization
@@ -340,7 +342,6 @@ OlinkViz’s
 averages replicates automatically:
 
 ``` r
-
 wide <- to_wide(my_data)
 # Auto-detected columns: sample_col = 'SampleID'
 # Averaged 8 replicate(s) across 2 plate(s)
@@ -371,7 +372,6 @@ disease states — and attenuates fold changes exactly where they matter
 most.
 
 ``` r
-
 impute_left_censored <- function(npx_values, lod_values) {
   below <- which(npx_values < lod_values)
   if (length(below) == 0) return(npx_values)
@@ -394,6 +394,39 @@ impute_left_censored <- function(npx_values, lod_values) {
 
 ## 4. Statistical Analysis
 
+### 4.0 Association, prediction, and nomination are different jobs
+
+Keep these separate in code, tables, and claims (see
+[`?olink_modelling_checklist`](https://vanhungtran.github.io/OlinkViz/reference/olink_modelling_checklist.md)):
+
+| Job | Question | OlinkViz helper | Do not claim |
+|----|----|----|----|
+| **Association** | Does NPX track the outcome after confounders? | [`olink_associate()`](https://vanhungtran.github.io/OlinkViz/reference/olink_associate.md) (effect per 1 SD NPX, FDR) | “Selected by ML, therefore associated” |
+| **Prediction** | Does the proteome improve discrimination vs clinical covariates? | [`olink_predict_cv()`](https://vanhungtran.github.io/OlinkViz/reference/olink_predict_cv.md) (stratified CV, clinical baseline first) | That AUC proves mechanism |
+| **Nomination / FS** | Which proteins recur across selectors? | Votes / stability (external tools) | That votes are adjusted effects |
+
+``` r
+# Association screen: OR/β per 1 SD NPX, BH-FDR across the panel
+assoc <- olink_associate(
+  my_data, outcome = "Group",
+  covariates = c("Age", "Sex", "BMI"),
+  family = "binomial"
+)
+
+# Prediction: clinical baseline, then clinical + proteins (train-only scaling)
+cv <- olink_predict_cv(
+  my_data, outcome = "Group",
+  clinical = c("Age", "Sex", "BMI"),
+  proteins = head(assoc$assay, 5),
+  folds = 5
+)
+cv$summary
+```
+
+Split (or define CV folds) **before** imputation, scaling, correlation
+filters, SMOTE, or feature selection. Synthetic oversampling before the
+split can put neighbours in both train and test and inflate AUC.
+
 ### 4.1 Choosing the Right Test
 
 | Scenario | Recommended Method | Notes |
@@ -412,7 +445,6 @@ when n per group is small — a common scenario in Olink studies where n =
 10–30 per group is typical.
 
 ``` r
-
 library(limma)
 
 # Prepare wide matrix: rows = proteins, columns = samples
@@ -516,8 +548,12 @@ The solution is **nested (double) cross-validation**:
       └─ Evaluate on held-out outer fold
     → Report mean ± SD of outer-fold AUC
 
-``` r
+For a clinical-baseline check without a full nested selector,
+[`olink_predict_cv()`](https://vanhungtran.github.io/OlinkViz/reference/olink_predict_cv.md)
+runs stratified folds, scales continuous predictors on the training fold
+only, and reports ΔAUC versus clinical covariates alone.
 
+``` r
 library(caret)
 
 ctrl <- trainControl(
@@ -588,7 +624,6 @@ signature. This approach is simple, requires no model training, and is
 used in the OlinkViz paper-inspired workflows:
 
 ``` r
-
 # Step 1: Determine direction from univariate AUC
 prot_direction <- bansal_baseline57 %>%
   filter(`Long_COVID status` %in% c("Healthy", "Long COVID")) %>%
@@ -621,7 +656,6 @@ Use coefficients from a fitted model (lasso, elastic net, or logistic
 regression) as weights:
 
 ``` r
-
 sig_data <- wide_matrix[, signature_proteins]
 fit <- glm(group_labels ~ ., data = as.data.frame(sig_data), family = binomial)
 composite_score <- predict(fit, newdata = as.data.frame(sig_data), type = "link")
@@ -642,7 +676,6 @@ optional bootstrap sensitivity ribbons (`add_ci = TRUE`,
 `smooth_method = "binormal"`):
 
 ``` r
-
 library(pROC)
 
 # Multi-protein smoothed ROC curves with 95% bootstrap sensitivity ribbons
@@ -681,7 +714,6 @@ a wrapper around gProfiler2 supporting GO, KEGG, Reactome, and
 WikiPathways:
 
 ``` r
-
 de_proteins <- discovery_results %>%
   filter(p.value < 0.05) %>%
   pull(Assay)
@@ -709,7 +741,6 @@ which pathway terms appear?”.
 ### 7.2 Protein-Protein Interaction Networks
 
 ``` r
-
 # STRING PPI network
 plot_network(de_proteins[1:30], required_score = 500)
 
@@ -803,7 +834,6 @@ End every analysis with
 ## 10. Practical Workflow
 
 ``` r
-
 library(OlinkViz)
 library(ggplot2)
 library(dplyr)
@@ -910,7 +940,6 @@ enrich_pathways(
 ## Session Info
 
 ``` r
-
 sessionInfo()
 #> R version 4.6.1 (2026-06-24 ucrt)
 #> Platform: x86_64-w64-mingw32/x64

@@ -25,7 +25,7 @@ hub-protein co-expression networks (`type = "network"`, inspired by
 
     <a class="navbar-brand me-2" href="../index.html">OlinkViz</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -235,6 +235,9 @@ or `"none"` (standard pooled `cor.test()`).</p></dd>
 <span class="r-in"><span><span class="fu">plot_wgcna</span><span class="op">(</span><span class="va">probc</span>, type <span class="op">=</span> <span class="st">"eigengenes"</span>, group <span class="op">=</span> <span class="st">"Project"</span>, time <span class="op">=</span> <span class="st">"Timepoint"</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Dropped assay-level column(s) from wide pivot: OlinkID, UniProt, Panel, Panel_Version, PlateID</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Averaging 768 replicate(s) across assay-sample combinations</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Registered S3 method overwritten by 'lme4':</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   method           from</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   na.action.merMod car </span>
 <span class="r-plt img"><img src="plot_wgcna-2.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="fu">plot_wgcna</span><span class="op">(</span><span class="va">probc</span><span class="op">[</span><span class="va">probc</span><span class="op">$</span><span class="va">Timepoint</span> <span class="op">==</span> <span class="fl">1</span>, <span class="op">]</span>, type <span class="op">=</span> <span class="st">"network"</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Auto-detected columns: group = 'Project'</span>

@@ -29,7 +29,7 @@ cross-cohort comparisons
 
 ## Dimensionality Reduction
 
-PCA, UMAP, t-SNE, and heatmap projections
+PCA, UMAP, t-SNE, variance partitioning, and heatmap projections
 
 - [`plot_dim_reduc()`](https://vanhungtran.github.io/OlinkViz/reference/plot_dim_reduc.md)
   : Plot one or more dimensionality reductions of an OlinkExperiment
@@ -39,6 +39,8 @@ PCA, UMAP, t-SNE, and heatmap projections
   : PCA scree plot (variance explained)
 - [`plot_loadings()`](https://vanhungtran.github.io/OlinkViz/reference/plot_loadings.md)
   : PCA loadings plot
+- [`plot_variance_partition()`](https://vanhungtran.github.io/OlinkViz/reference/plot_variance_partition.md)
+  : Variance partitioning analysis across metadata factors
 
 ## Single-Protein & Longitudinal
 
@@ -61,13 +63,15 @@ Boxplots, trajectories, mean profiles, and mixed-model plots
 
 ## Quality Control
 
-Sample QC, assay detectability (LOD), plate distributions, and bridge
-diagnostics
+Sample QC, assay detectability (LOD), normality, plate distributions,
+and bridge diagnostics
 
 - [`plot_qc()`](https://vanhungtran.github.io/OlinkViz/reference/plot_qc.md)
   : Sample QC plot: median NPX versus interquartile range
 - [`plot_lod()`](https://vanhungtran.github.io/OlinkViz/reference/plot_lod.md)
   : Assay detectability: percent of samples above the limit of detection
+- [`plot_normality()`](https://vanhungtran.github.io/OlinkViz/reference/plot_normality.md)
+  : Shapiro-Wilk normality check across assays
 - [`plot_bridge()`](https://vanhungtran.github.io/OlinkViz/reference/plot_bridge.md)
   : Bridge sample comparison plot (Bland-Altman or scatter)
 - [`plot_plate_qc()`](https://vanhungtran.github.io/OlinkViz/reference/plot_plate_qc.md)
@@ -79,6 +83,22 @@ ROC curves of individual proteins with AUC and confidence interval
 
 - [`plot_roc()`](https://vanhungtran.github.io/OlinkViz/reference/plot_roc.md)
   : ROC curves for one or more proteins
+
+## Association, LOD, and prediction
+
+Per-assay association, LOD sensitivity, and cross-validated
+discrimination
+
+- [`olink_modelling_checklist`](https://vanhungtran.github.io/OlinkViz/reference/olink_modelling_checklist.md)
+  : Olink NPX modelling checklist
+- [`olink_associate()`](https://vanhungtran.github.io/OlinkViz/reference/olink_associate.md)
+  : Per-assay association of NPX with an outcome
+- [`olink_lod_summary()`](https://vanhungtran.github.io/OlinkViz/reference/olink_lod_summary.md)
+  : Per-assay percent of values below the limit of detection
+- [`olink_lod_sensitivity()`](https://vanhungtran.github.io/OlinkViz/reference/olink_lod_sensitivity.md)
+  : LOD sensitivity: OLS, rank, and Tobit for flagged assays
+- [`olink_predict_cv()`](https://vanhungtran.github.io/OlinkViz/reference/olink_predict_cv.md)
+  : Stratified CV AUC for clinical baseline vs clinical + proteins
 
 ## Multi-Protein Survey
 
@@ -99,6 +119,11 @@ STRING protein-protein interaction and pathway networks
   : STRING protein-protein interaction network
 - [`plot_pathway_network()`](https://vanhungtran.github.io/OlinkViz/reference/plot_pathway_network.md)
   : Top up-regulated proteins and their pathway network
+- [`plot_circos()`](https://vanhungtran.github.io/OlinkViz/reference/plot_circos.md)
+  : Circular chord (Circos) plot of protein correlations or pathway
+  links
+- [`plot_wgcna()`](https://vanhungtran.github.io/OlinkViz/reference/plot_wgcna.md)
+  : Weighted co-expression module analysis (WGCNA) for Olink data
 
 ## Data Utilities
 
@@ -110,6 +135,8 @@ Validate, pivot, and explore NPX data
   : Pivot long-format NPX data to wide format
 - [`to_long()`](https://vanhungtran.github.io/OlinkViz/reference/to_long.md)
   : Pivot wide-format data to long format
+- [`generate_report()`](https://vanhungtran.github.io/OlinkViz/reference/generate_report.md)
+  : Generate a full HTML analysis report for an Olink dataset
 
 ## Journal Specifications
 

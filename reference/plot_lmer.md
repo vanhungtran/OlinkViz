@@ -22,6 +22,11 @@ plot_lmer(
   show_lod = FALSE,
   ci_level = 0.95,
   add_pvalue = FALSE,
+  show_timepoint_p = FALSE,
+  test = c("t.test", "wilcox.test"),
+  covariates = NULL,
+  interaction = TRUE,
+  covariate_interaction = FALSE,
   dodge_width = 0.2,
   palette = NULL,
   title = NULL,
@@ -82,6 +87,31 @@ plot_lmer(
 
   Logical; fit the mixed model and annotate the group-effect p-value per
   panel (default FALSE to keep the function dependency-light).
+
+- show_timepoint_p:
+
+  Logical; annotate between-group p-values at each timepoint (\`x\`
+  level) above the error bars (default \`FALSE\`).
+
+- test:
+
+  Statistical test for per-timepoint p-values when \`show_timepoint_p =
+  TRUE\`: \`"t.test"\` (default) or \`"wilcox.test"\`.
+
+- covariates:
+
+  Optional character vector of covariate column names (e.g. \`c("age",
+  "BMI", "sex")\`) to adjust the mixed model for.
+
+- interaction:
+
+  Logical; include \`x \* group\` interaction in the mixed model
+  (default \`TRUE\`). If \`FALSE\`, fits \`x + group\`.
+
+- covariate_interaction:
+
+  Logical or character vector of covariates that interact with \`x\`
+  (timepoint), e.g. \`TRUE\` or \`"age"\` (default \`FALSE\`).
 
 - dodge_width:
 
