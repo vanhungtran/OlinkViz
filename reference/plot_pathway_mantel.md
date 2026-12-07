@@ -3,11 +3,12 @@
 Draws the linkET-style figure used for pathway correlation: an
 upper-triangle Spearman matrix (square colour and size are rho, stars
 are unadjusted P), a node on each diagonal cell, and a curved Mantel
-link from each pathway reference to each assay. With \`sources\` left
-unset, the anchors are Gene Ontology (biological process, cellular
-component and molecular function), KEGG, Reactome and WikiPathways. A
-reference with no term in these assays is omitted. Every enriched term
-in a reference is used unless \`max_terms\` is set.
+link from each pathway reference to each assay. Set \`show_coef = TRUE\`
+to print rho in each cell. With \`sources\` left unset, the anchors are
+Gene Ontology (biological process, cellular component and molecular
+function), KEGG, Reactome and WikiPathways. A reference with no term in
+these assays is omitted. Every enriched term in a reference is used
+unless \`max_terms\` is set.
 
 ## Usage
 
@@ -31,6 +32,7 @@ plot_pathway_mantel(
   seed = 912,
   organism = "hsapiens",
   caption = TRUE,
+  show_coef = FALSE,
   subset_label = NULL,
   cohort = NULL,
   assay_note = NULL,
@@ -132,6 +134,11 @@ plot_pathway_mantel(
 
   TRUE builds a caption from the tests. A character string is used as
   the caption. FALSE or NULL omits it.
+
+- show_coef:
+
+  Logical. If TRUE, print Spearman's rho to two decimals in each
+  upper-triangle cell. Stars sit above the number. Default FALSE.
 
 - subset_label, cohort, assay_note, sample_noun:
 

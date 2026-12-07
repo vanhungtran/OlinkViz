@@ -153,7 +153,8 @@ assay that newer Olink panels call CXCL8).
   omitted, and every term with at least two of the assays is used unless
   `max_terms` is set. Pass `sources` or a `pathway_map` for a different
   set. The pathway distance is Euclidean on the leave-one-out mean NPX
-  (`vegan` is suggested).
+  (`vegan` is suggested). `show_coef = TRUE` prints Spearman’s rho in
+  each cell.
 - **Journal-size figures.** Every `plot_*()` function now sizes its text
   and marks from one base size, so a figure can be drawn at its final
   size instead of being shrunk afterwards (which leaves text too small
