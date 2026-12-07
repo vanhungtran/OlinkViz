@@ -220,6 +220,17 @@
 </div>
 </div>
 <div class="section level3">
+<h3 id="pathway-mantel-links">Pathway Mantel links<a class="anchor" aria-label="anchor" href="#pathway-mantel-links"></a>
+</h3>
+<div align="center">
+<p><a href="man/figures/fig_pathway_mantel.png"><img src="reference/figures/fig_pathway_mantel.png" alt="Pathway Mantel"></a></p>
+<p><em><code><a href="reference/plot_pathway_mantel.html">plot_pathway_mantel()</a></code>: Spearman rho, with the coefficient printed in each cell, and Mantel links to Gene Ontology, KEGG, Reactome and WikiPathways — simulated probc, day 85</em></p>
+</div>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">day85</span> <span class="op">&lt;-</span> <span class="va">probc</span><span class="op">[</span><span class="va">probc</span><span class="op">$</span><span class="va">Time</span> <span class="op">==</span> <span class="fl">85</span>, <span class="op">]</span></span>
+<span><span class="fu"><a href="reference/plot_pathway_mantel.html">plot_pathway_mantel</a></span><span class="op">(</span><span class="va">day85</span>, show_coef <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level3">
 <h3 id="single-protein--longitudinal-views">Single-Protein &amp; Longitudinal Views<a class="anchor" aria-label="anchor" href="#single-protein--longitudinal-views"></a>
 </h3>
 <div align="center">
@@ -283,7 +294,7 @@
 </tbody>
 </table>
 </div>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p_qc</span>  <span class="op">&lt;-</span> <span class="fu"><a href="reference/plot_qc.html">plot_qc</a></span><span class="op">(</span><span class="va">probc</span>, color_by <span class="op">=</span> <span class="st">"PlateID"</span>, sd_cutoff <span class="op">=</span> <span class="fl">2.5</span><span class="op">)</span></span>
 <span><span class="va">p_lod</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/plot_lod.html">plot_lod</a></span><span class="op">(</span><span class="va">probc</span>, threshold <span class="op">=</span> <span class="fl">75</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/olinkviz_combine.html">olinkviz_combine</a></span><span class="op">(</span><span class="va">p_qc</span>, <span class="va">p_lod</span>, journal <span class="op">=</span> <span class="st">"nature"</span><span class="op">)</span> <span class="op">&amp;</span></span>
@@ -305,7 +316,7 @@
 <p><a href="man/figures/fig_journal_size.png"><img src="reference/figures/fig_journal_size.png" alt="Journal-size figure"></a></p>
 <p><em>Four panels at 183 mm, 7 pt: PCA, a mean profile, a volcano plot of per-subject means (FDR), and a boxplot — simulated <code>probc</code></em></p>
 </div>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">old</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/olinkviz_options.html">olinkviz_options</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">7</span>, axes <span class="op">=</span> <span class="st">"l"</span><span class="op">)</span>   <span class="co"># 7 pt text, left + bottom axes</span></span>
 <span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/plot_boxplot.html">plot_boxplot</a></span><span class="op">(</span><span class="va">probc</span>, assay <span class="op">=</span> <span class="st">"IL6"</span>, group <span class="op">=</span> <span class="st">"Project"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/save_olinkviz.html">save_olinkviz</a></span><span class="op">(</span><span class="va">p</span>, <span class="st">"il6_boxplot"</span>, width <span class="op">=</span> <span class="fl">89</span>, height <span class="op">=</span> <span class="fl">70</span><span class="op">)</span>   <span class="co"># one column, PDF + PNG</span></span>
@@ -601,7 +612,7 @@
 <tr>
 <td width="50%" valign="top">
 <p><strong>🔬 Differential Expression</strong></p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/plot_volcano.html">plot_volcano</a></span><span class="op">(</span><span class="va">bansal_univariate</span><span class="op">)</span>  <span class="co"># p-value/FC columns auto-detected</span></span>
 <span></span>
 <span><span class="fu"><a href="reference/plot_dotplot.html">plot_dotplot</a></span><span class="op">(</span><span class="va">data</span>,</span>
@@ -611,7 +622,7 @@
 </td>
 <td width="50%" valign="top">
 <p><strong>📊 Dimensionality Reduction</strong></p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/plot_dim_reduc.html">plot_dim_reduc</a></span><span class="op">(</span><span class="va">data</span>, type <span class="op">=</span> <span class="st">"pca"</span>, color <span class="op">=</span> <span class="st">"Panel"</span>,</span>
 <span>               ellipse <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span></span>
@@ -625,7 +636,7 @@
 <tr>
 <td width="50%" valign="top">
 <p><strong>🔍 Single-Protein &amp; Longitudinal</strong></p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/plot_boxplot.html">plot_boxplot</a></span><span class="op">(</span><span class="va">data</span>,</span>
 <span>  assay <span class="op">=</span> <span class="st">"IL6"</span>,</span>
 <span>  group <span class="op">=</span> <span class="st">"long_covid"</span><span class="op">)</span></span>
@@ -654,7 +665,7 @@
 </td>
 <td width="50%" valign="top">
 <p><strong>🗺️ Survey-Level</strong></p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/plot_corr.html">plot_corr</a></span><span class="op">(</span><span class="va">data</span>, method <span class="op">=</span> <span class="st">"spearman"</span>,</span>
 <span>          top_n <span class="op">=</span> <span class="fl">25</span>,</span>
 <span>          display_method <span class="op">=</span> <span class="st">"color"</span><span class="op">)</span></span>
@@ -672,7 +683,7 @@
 <tr>
 <td width="50%" valign="top">
 <p><strong>✅ Quality Control &amp; Performance</strong></p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/plot_qc.html">plot_qc</a></span><span class="op">(</span><span class="va">data</span>, color_by <span class="op">=</span> <span class="st">"PlateID"</span><span class="op">)</span>  <span class="co"># median vs IQR per sample</span></span>
 <span></span>
 <span><span class="fu"><a href="reference/plot_lod.html">plot_lod</a></span><span class="op">(</span><span class="va">data</span>, threshold <span class="op">=</span> <span class="fl">75</span><span class="op">)</span>       <span class="co"># % of samples above LOD</span></span>
@@ -687,7 +698,7 @@
 </td>
 <td width="50%" valign="top">
 <p><strong>🖨️ Journal-Size Figures</strong></p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">old</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/olinkviz_options.html">olinkviz_options</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">7</span>,</span>
 <span>                        axes <span class="op">=</span> <span class="st">"l"</span><span class="op">)</span>  <span class="co"># 7 pt, L-shaped axes</span></span>
 <span></span>
@@ -834,7 +845,7 @@
 </tr>
 </tbody>
 </table>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span>package <span class="op">=</span> <span class="st">"OlinkViz"</span><span class="op">)</span>   <span class="co"># list all datasets</span></span>
 <span><span class="op">?</span><span class="va">iris_longcovid</span>               <span class="co"># dataset documentation</span></span></code></pre></div>
 <hr>
@@ -890,7 +901,7 @@
 </tr>
 </tbody>
 </table>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Validate your data</span></span>
 <span><span class="fu"><a href="reference/validate_npx.html">validate_npx</a></span><span class="op">(</span><span class="va">my_data</span><span class="op">)</span></span>
 <span></span>
@@ -902,7 +913,7 @@
 <div class="section level2">
 <h2 id="desktop_computer-interactive-shiny-app">🖥️ Interactive Shiny App<a class="anchor" aria-label="anchor" href="#desktop_computer-interactive-shiny-app"></a>
 </h2>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">OlinkViz</span><span class="fu">::</span><span class="fu"><a href="reference/run_shiny.html">run_shiny</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <ul>
 <li>Browse all 11 built-in datasets with variable descriptions</li>
@@ -955,14 +966,14 @@
 <h2 id="open_book-citation">📖 Citation<a class="anchor" aria-label="anchor" href="#open_book-citation"></a>
 </h2>
 <p>If you use <code>OlinkViz</code> in your work, please cite:</p>
-<div class="sourceCode" id="cb14"><pre class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a><span class="co">@software{tran2026olinkviz,</span></span>
-<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a><span class="co">  author    = {{Lucas VHH TRAN}},</span></span>
-<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a><span class="co">  title     = {OlinkViz: Visualization Toolkit for Olink Proteomics Data},</span></span>
-<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a><span class="co">  year      = {2026},</span></span>
-<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a><span class="co">  publisher = {Zenodo},</span></span>
-<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a><span class="co">  version   = {0.1.0},</span></span>
-<span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a><span class="co">  doi       = {10.5281/zenodo.XXXXXXX}</span></span>
-<span id="cb14-8"><a href="#cb14-8" tabindex="-1"></a><span class="co">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb15"><pre class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a><span class="co">@software{tran2026olinkviz,</span></span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a><span class="co">  author    = {{Lucas VHH TRAN}},</span></span>
+<span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a><span class="co">  title     = {OlinkViz: Visualization Toolkit for Olink Proteomics Data},</span></span>
+<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a><span class="co">  year      = {2026},</span></span>
+<span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a><span class="co">  publisher = {Zenodo},</span></span>
+<span id="cb15-6"><a href="#cb15-6" tabindex="-1"></a><span class="co">  version   = {0.1.0},</span></span>
+<span id="cb15-7"><a href="#cb15-7" tabindex="-1"></a><span class="co">  doi       = {10.5281/zenodo.XXXXXXX}</span></span>
+<span id="cb15-8"><a href="#cb15-8" tabindex="-1"></a><span class="co">}</span></span></code></pre></div>
 <hr>
 </div>
 <div class="section level2">

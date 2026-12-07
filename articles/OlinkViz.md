@@ -852,6 +852,21 @@ Feed a protein → pathway mapping into
 section above) to group biomarkers by enriched pathway instead of by
 Olink panel.
 
+### Pathway Mantel links: `plot_pathway_mantel()`
+
+An upper-triangle Spearman matrix for one time point, with rho printed
+in each cell (`show_coef = TRUE`) and a Mantel link from each pathway
+reference to each assay. The default references are Gene Ontology, KEGG,
+Reactome and WikiPathways. This needs `vegan`, `gprofiler2`, and a
+network connection.
+
+``` r
+plot_pathway_mantel(probc[probc$Timepoint == 1, ], top_n = 12, show_coef = TRUE,
+                    permutations = 99, seed = 912)
+```
+
+![](OlinkViz_files/figure-html/mantel-1.png)
+
 ### Networks: `plot_pathway_network()` and `plot_network()`
 
 [`enrich_pathways()`](https://vanhungtran.github.io/OlinkViz/reference/enrich_pathways.md)

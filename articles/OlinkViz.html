@@ -938,6 +938,20 @@ the network figure below visualizes:</p>
 instead of by Olink panel.</p>
 </div>
 <div class="section level3">
+<h3 id="pathway-mantel-links-plot_pathway_mantel">Pathway Mantel links: <code>plot_pathway_mantel()</code><a class="anchor" aria-label="anchor" href="#pathway-mantel-links-plot_pathway_mantel"></a>
+</h3>
+<p>An upper-triangle Spearman matrix for one time point, with rho
+printed in each cell (<code>show_coef = TRUE</code>) and a Mantel link
+from each pathway reference to each assay. The default references are
+Gene Ontology, KEGG, Reactome and WikiPathways. This needs
+<code>vegan</code>, <code>gprofiler2</code>, and a network
+connection.</p>
+<div class="sourceCode" id="cb50"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_pathway_mantel.html">plot_pathway_mantel</a></span><span class="op">(</span><span class="va">probc</span><span class="op">[</span><span class="va">probc</span><span class="op">$</span><span class="va">Timepoint</span> <span class="op">==</span> <span class="fl">1</span>, <span class="op">]</span>, top_n <span class="op">=</span> <span class="fl">12</span>, show_coef <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>                    permutations <span class="op">=</span> <span class="fl">99</span>, seed <span class="op">=</span> <span class="fl">912</span><span class="op">)</span></span></code></pre></div>
+<p><img src="OlinkViz_files/figure-html/mantel-1.png" class="r-plt" alt="" width="710.4"></p>
+</div>
+<div class="section level3">
 <h3 id="networks-plot_pathway_network-and-plot_network">Networks: <code>plot_pathway_network()</code> and
 <code>plot_network()</code><a class="anchor" aria-label="anchor" href="#networks-plot_pathway_network-and-plot_network"></a>
 </h3>
@@ -947,7 +961,7 @@ same identifier space you queried with (UniProt here), so map it back to
 proteins — a handful of real, multi-gene hubs instead of dozens of
 one-gene terms (or, worse, a “network” of exactly two Olink panels with
 no edges between proteins at all):</p>
-<div class="sourceCode" id="cb50"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb51"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NULL.html" class="external-link">is.null</a></span><span class="op">(</span><span class="va">pathways</span><span class="op">)</span> <span class="op">&amp;&amp;</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">pathways</span><span class="op">)</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">pw_map</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/merge.html" class="external-link">merge</a></span><span class="op">(</span><span class="va">pathways</span>, <span class="va">top_de</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"UniProt"</span>, <span class="st">"Assay"</span><span class="op">)</span><span class="op">]</span>, by.x <span class="op">=</span> <span class="st">"Protein"</span>, by.y <span class="op">=</span> <span class="st">"UniProt"</span><span class="op">)</span></span>
 <span>  <span class="va">pw_map</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">pw_map</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Assay"</span>, <span class="st">"Pathway"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
@@ -965,7 +979,7 @@ no edges between proteins at all):</p>
 grouping, <code><a href="../reference/plot_network.html">plot_network()</a></code> queries the STRING database
 directly (requires the <code>rbioapi</code> package and an internet
 connection):</p>
-<div class="sourceCode" id="cb51"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb52"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_network.html">plot_network</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"IL6"</span>, <span class="st">"TNF"</span>, <span class="st">"CXCL10"</span>, <span class="st">"CD40"</span>, <span class="st">"IL10"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <hr>
 </div>
@@ -978,9 +992,9 @@ connection):</p>
 </h3>
 <p><code><a href="../reference/validate_npx.html">validate_npx()</a></code> checks that your data has the minimum
 required columns:</p>
-<div class="sourceCode" id="cb52"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/validate_npx.html">validate_npx</a></span><span class="op">(</span><span class="va">iris_longcovid</span><span class="op">)</span></span></code></pre></div>
 <div class="sourceCode" id="cb53"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/validate_npx.html">validate_npx</a></span><span class="op">(</span><span class="va">iris_longcovid</span><span class="op">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb54"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># With a missing column — warns rather than stops</span></span>
 <span><span class="fu"><a href="../reference/validate_npx.html">validate_npx</a></span><span class="op">(</span><span class="va">mtcars</span>, fail_on_missing <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
 </div>
@@ -988,7 +1002,7 @@ required columns:</p>
 <h3 id="converting-between-long-and-wide-formats">Converting Between Long and Wide Formats<a class="anchor" aria-label="anchor" href="#converting-between-long-and-wide-formats"></a>
 </h3>
 <p><strong>Long to wide:</strong></p>
-<div class="sourceCode" id="cb54"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb55"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Pivot a subset for demonstration</span></span>
 <span><span class="va">iris_sub</span> <span class="op">&lt;-</span> <span class="va">iris_longcovid</span><span class="op">[</span><span class="va">iris_longcovid</span><span class="op">$</span><span class="va">timing_month</span> <span class="op">==</span> <span class="st">"Acute"</span>, <span class="op">]</span></span>
 <span><span class="va">wide</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/to_wide.html">to_wide</a></span><span class="op">(</span><span class="va">iris_sub</span>, sample_col <span class="op">=</span> <span class="st">"IRIS_number"</span><span class="op">)</span></span>
@@ -1001,13 +1015,13 @@ required columns:</p>
 <span><span class="co">#&gt; 5          75 Female        Yes        Acute 4.70624 11.03180</span></span></code></pre></div>
 <p>Duplicate sample-assay combinations are automatically averaged with a
 message:</p>
-<div class="sourceCode" id="cb55"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb56"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Create artificial duplicate to demonstrate replicate averaging</span></span>
 <span><span class="va">dup_row</span> <span class="op">&lt;-</span> <span class="va">iris_sub</span><span class="op">[</span><span class="fl">1</span>, <span class="op">]</span></span>
 <span><span class="va">iris_dup</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span><span class="va">iris_sub</span>, <span class="va">dup_row</span><span class="op">)</span></span>
 <span><span class="va">wide_dedup</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/to_wide.html">to_wide</a></span><span class="op">(</span><span class="va">iris_dup</span>, sample_col <span class="op">=</span> <span class="st">"IRIS_number"</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Wide to long:</strong></p>
-<div class="sourceCode" id="cb56"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb57"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># With automatic assay column detection</span></span>
 <span><span class="va">long</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/to_long.html">to_long</a></span><span class="op">(</span><span class="va">wide</span>, id_cols <span class="op">=</span> <span class="st">"IRIS_number"</span><span class="op">)</span></span>
 <span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"DT"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
@@ -1018,7 +1032,7 @@ message:</p>
 <div class="datatables html-widget html-fill-item" id="htmlwidget-e5c8c404fe174e4c81bd" style="width:100%;height:auto;"></div>
 <script type="application/json" data-for="htmlwidget-e5c8c404fe174e4c81bd">{"x":{"filter":"none","vertical":false,"data":[["1","2","3","4","5","6"],[99,99,99,99,99,99],["Female","Female","Female","Female","Female","Female"],["Yes","Yes","Yes","Yes","Yes","Yes"],["Acute","Acute","Acute","Acute","Acute","Acute"],["IL8","VEGFA","CD8A","MCP-3","GDNF","CDCP1"],[5.24166,10.20731,10.58543,2.45599,0.89861,1.79942]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th> <\/th>\n      <th>IRIS_number<\/th>\n      <th>Sex<\/th>\n      <th>long_covid<\/th>\n      <th>timing_month<\/th>\n      <th>Assay<\/th>\n      <th>NPX<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"columnDefs":[{"className":"dt-right","targets":[1,6]},{"orderable":false,"targets":0},{"name":" ","targets":0},{"name":"IRIS_number","targets":1},{"name":"Sex","targets":2},{"name":"long_covid","targets":3},{"name":"timing_month","targets":4},{"name":"Assay","targets":5},{"name":"NPX","targets":6}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script><p>The new <code>exclude_cols</code> parameter lets you control which
 columns are excluded from auto-detection when pivoting:</p>
-<div class="sourceCode" id="cb57"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb58"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/to_long.html">to_long</a></span><span class="op">(</span><span class="va">wide</span>, id_cols <span class="op">=</span> <span class="st">"IRIS_number"</span>,</span>
 <span>        exclude_cols <span class="op">=</span> <span class="st">"Sex"</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fl">20</span><span class="op">)</span>  <span class="co"># explicit: only exclude "Sex"</span></span>
 <span><span class="co">#&gt;    IRIS_number    Sex long_covid timing_month          Assay      NPX</span></span>
@@ -1048,7 +1062,7 @@ columns are excluded from auto-detection when pivoting:</p>
 </h3>
 <p><code><a href="../reference/theme_olinkviz.html">theme_olinkviz()</a></code> provides a clean, publication-ready
 ggplot2 theme:</p>
-<div class="sourceCode" id="cb58"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb59"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">mtcars</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">wt</span>, <span class="va">mpg</span>, color <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">cyl</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">3</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Custom OlinkViz Theme"</span>,</span>
@@ -1058,11 +1072,11 @@ ggplot2 theme:</p>
 <p><code><a href="../reference/olinkviz_palette.html">olinkviz_palette()</a></code> returns colorblind-friendly
 categorical colors using RColorBrewer’s Dark2 palette, extended via
 interpolation when more colors are needed:</p>
-<div class="sourceCode" id="cb59"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb60"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Standard 8-color palette</span></span>
 <span><span class="fu">scales</span><span class="fu">::</span><span class="fu"><a href="https://scales.r-lib.org/reference/show_col.html" class="external-link">show_col</a></span><span class="op">(</span><span class="fu"><a href="../reference/olinkviz_palette.html">olinkviz_palette</a></span><span class="op">(</span><span class="fl">8</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="OlinkViz_files/figure-html/unnamed-chunk-59-1.png" class="r-plt" alt="" width="576"></p>
-<div class="sourceCode" id="cb60"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb61"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
 <span><span class="co"># Interpolated 12-color extension</span></span>
 <span><span class="fu">scales</span><span class="fu">::</span><span class="fu"><a href="https://scales.r-lib.org/reference/show_col.html" class="external-link">show_col</a></span><span class="op">(</span><span class="fu"><a href="../reference/olinkviz_palette.html">olinkviz_palette</a></span><span class="op">(</span><span class="fl">12</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
@@ -1074,7 +1088,7 @@ interpolation when more colors are needed:</p>
 <h2 id="interactive-exploration">Interactive Exploration<a class="anchor" aria-label="anchor" href="#interactive-exploration"></a>
 </h2>
 <p>Launch the Shiny app for interactive data exploration:</p>
-<div class="sourceCode" id="cb61"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb62"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">OlinkViz</span><span class="fu">::</span><span class="fu"><a href="../reference/run_shiny.html">run_shiny</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p>The Shiny app allows you to:</p>
 <ul>
@@ -1139,7 +1153,7 @@ question (do early biomarkers anticipate a later change in clinical
 state?), opposite direction (recovery, not onset). Where no dataset
 supports a real longitudinal outcome, the cross-sectional Bansal Long
 COVID vs Healthy contrast is used instead.</p>
-<div class="sourceCode" id="cb62"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb63"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://r-datatable.com" class="external-link">data.table</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://patchwork.data-imaginist.com" class="external-link">patchwork</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://xrobin.github.io/pROC/" class="external-link">pROC</a></span><span class="op">)</span></span>
@@ -1147,7 +1161,7 @@ COVID vs Healthy contrast is used instead.</p>
 <div class="section level3">
 <h3 id="building-the-resolution-cohort">Building the resolution cohort<a class="anchor" aria-label="anchor" href="#building-the-resolution-cohort"></a>
 </h3>
-<div class="sourceCode" id="cb63"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb64"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">univ</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/as.data.table.html" class="external-link">as.data.table</a></span><span class="op">(</span><span class="va">bansal_univariate</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="va">p.value</span><span class="op">)</span><span class="op">]</span></span>
 <span></span>
 <span><span class="va">iris</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/as.data.table.html" class="external-link">as.data.table</a></span><span class="op">(</span><span class="va">iris_longcovid</span><span class="op">)</span></span>
@@ -1168,7 +1182,7 @@ COVID vs Healthy contrast is used instead.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">at_risk</span><span class="op">)</span>; <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">at_risk</span><span class="op">$</span><span class="va">resolved</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 23</span></span>
 <span><span class="co">#&gt; [1] 11</span></span></code></pre></div>
-<div class="sourceCode" id="cb64"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb65"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Baseline (month-3) protein z-scores for the resolution cohort</span></span>
 <span><span class="va">m3_npx</span> <span class="op">&lt;-</span> <span class="va">iris</span><span class="op">[</span><span class="va">month_num</span> <span class="op">==</span> <span class="fl">3</span> <span class="op">&amp;</span> <span class="va">IRIS_number</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="va">at_risk</span><span class="op">$</span><span class="va">IRIS_number</span>,</span>
 <span>               <span class="fu">.</span><span class="op">(</span><span class="va">IRIS_number</span>, <span class="va">Assay</span>, <span class="va">NPX</span><span class="op">)</span><span class="op">]</span></span>
@@ -1190,7 +1204,7 @@ as <a href="#pathway-enrichment-protein-networks">Pathway Enrichment
 &amp; Protein Networks</a> above, split by direction of change to match
 the paper’s separate up/down panels (not evaluated here — needs internet
 access):</p>
-<div class="sourceCode" id="cb65"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb66"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">up_list</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">univ</span><span class="op">[</span><span class="va">p.value</span> <span class="op">&lt;</span> <span class="fl">0.15</span> <span class="op">&amp;</span> <span class="va">estimate</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">]</span><span class="op">$</span><span class="va">UniProt</span><span class="op">)</span></span>
 <span><span class="va">down_list</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">univ</span><span class="op">[</span><span class="va">p.value</span> <span class="op">&lt;</span> <span class="fl">0.15</span> <span class="op">&amp;</span> <span class="va">estimate</span> <span class="op">&lt;</span> <span class="fl">0</span><span class="op">]</span><span class="op">$</span><span class="va">UniProt</span><span class="op">)</span></span>
 <span></span>
@@ -1218,7 +1232,7 @@ figure and the code that builds it.</p>
 <div class="section level3">
 <h3 id="protein-levels-before-vs-after-resolution-paper-fig-1e2a">4. Protein levels before vs after resolution (paper Fig 1e/2a)<a class="anchor" aria-label="anchor" href="#protein-levels-before-vs-after-resolution-paper-fig-1e2a"></a>
 </h3>
-<div class="sourceCode" id="cb66"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb67"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">resolvers</span> <span class="op">&lt;-</span> <span class="va">at_risk</span><span class="op">[</span><span class="va">resolved</span> <span class="op">==</span> <span class="fl">1</span><span class="op">]</span><span class="op">$</span><span class="va">IRIS_number</span></span>
 <span><span class="va">res_npx</span> <span class="op">&lt;-</span> <span class="va">iris</span><span class="op">[</span><span class="va">IRIS_number</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="va">resolvers</span> <span class="op">&amp;</span> <span class="va">month_num</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">12</span><span class="op">)</span>,</span>
 <span>                <span class="fu">.</span><span class="op">(</span><span class="va">IRIS_number</span>, <span class="va">Assay</span>, <span class="va">NPX</span>, <span class="va">month_num</span><span class="op">)</span><span class="op">]</span></span>
@@ -1240,7 +1254,7 @@ figure and the code that builds it.</p>
 <div class="section level3">
 <h3 id="protein-trajectories-by-status-paper-fig-2b">5. Protein trajectories by status (paper Fig 2b)<a class="anchor" aria-label="anchor" href="#protein-trajectories-by-status-paper-fig-2b"></a>
 </h3>
-<div class="sourceCode" id="cb67"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb68"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">m3_all</span> <span class="op">&lt;-</span> <span class="va">iris</span><span class="op">[</span><span class="va">month_num</span> <span class="op">==</span> <span class="fl">3</span>, <span class="fu">.</span><span class="op">(</span><span class="va">IRIS_number</span>, <span class="va">Assay</span>, <span class="va">NPX</span>, <span class="va">long_covid</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="va">wilcox_m3</span> <span class="op">&lt;-</span> <span class="va">m3_all</span><span class="op">[</span>, <span class="op">{</span></span>
 <span>  <span class="va">yy</span> <span class="op">&lt;-</span> <span class="va">NPX</span><span class="op">[</span><span class="va">long_covid</span> <span class="op">==</span> <span class="st">"Yes"</span><span class="op">]</span>; <span class="va">nn</span> <span class="op">&lt;-</span> <span class="va">NPX</span><span class="op">[</span><span class="va">long_covid</span> <span class="op">==</span> <span class="st">"No"</span><span class="op">]</span></span>
@@ -1266,7 +1280,7 @@ every subject shares the same 9-month assessment window, so each curve
 takes one step rather than a smooth decline — an honest consequence of
 the coarser visit schedule, not a continuous-surveillance KM curve like
 the paper’s:</p>
-<div class="sourceCode" id="cb68"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb69"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">km_dt</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/merge.html" class="external-link">merge</a></span><span class="op">(</span><span class="va">at_risk</span><span class="op">[</span>, <span class="fu">.</span><span class="op">(</span><span class="va">IRIS_number</span>, <span class="va">time_months</span>, <span class="va">resolved</span><span class="op">)</span><span class="op">]</span>, <span class="va">m3_wide_z</span>, by <span class="op">=</span> <span class="st">"IRIS_number"</span><span class="op">)</span></span>
 <span><span class="va">assay_cols</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://generics.r-lib.org/reference/setops.html" class="external-link">setdiff</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">km_dt</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"IRIS_number"</span>, <span class="st">"time_months"</span>, <span class="st">"resolved"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
@@ -1314,7 +1328,7 @@ the paper’s:</p>
 UpSet plot — OlinkViz has no UpSet dependency, so this helper builds one
 from a bar chart of intersection sizes plus a dot matrix, both in
 <code>ggplot2</code>:</p>
-<div class="sourceCode" id="cb69"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb70"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">roc_dt</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/data.table.html" class="external-link">data.table</a></span><span class="op">(</span></span>
 <span>  IRIS_number <span class="op">=</span> <span class="va">km_dt</span><span class="op">$</span><span class="va">IRIS_number</span>,</span>
 <span>  resolved    <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">km_dt</span><span class="op">$</span><span class="va">resolved</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span>,</span>
@@ -1336,7 +1350,7 @@ from a bar chart of intersection sizes plus a dot matrix, both in
 <span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>subtitle <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"n = %d (%d resolved); 95%% bootstrap sensitivity CI shaded"</span>,</span>
 <span>                          <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">km_dt</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">km_dt</span><span class="op">$</span><span class="va">resolved</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb70"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb71"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sig_bansal</span>       <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">univ</span><span class="op">[</span><span class="va">p.value</span> <span class="op">&lt;</span> <span class="fl">0.1</span><span class="op">]</span><span class="op">$</span><span class="va">Assay</span><span class="op">)</span></span>
 <span><span class="va">sig_iris_cross</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">wilcox_m3</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">p</span><span class="op">)</span> <span class="op">&amp;</span> <span class="va">p</span> <span class="op">&lt;</span> <span class="fl">0.1</span><span class="op">]</span><span class="op">$</span><span class="va">Assay</span><span class="op">)</span></span>
 <span><span class="va">sig_iris_resolve</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">assoc</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">p</span><span class="op">)</span> <span class="op">&amp;</span> <span class="va">p</span> <span class="op">&lt;</span> <span class="fl">0.1</span><span class="op">]</span><span class="op">$</span><span class="va">Assay</span><span class="op">)</span></span>
@@ -1354,7 +1368,7 @@ from a bar chart of intersection sizes plus a dot matrix, both in
 <p>Per-protein effect sizes computed independently in two cohorts — IRIS
 (Long COVID vs not, at month 3) and Bansal (Long COVID vs Healthy) — for
 the proteins the two panels have in common:</p>
-<div class="sourceCode" id="cb71"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb72"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">m3_eff</span> <span class="op">&lt;-</span> <span class="va">iris</span><span class="op">[</span><span class="va">month_num</span> <span class="op">==</span> <span class="fl">3</span>, <span class="fu">.</span><span class="op">(</span><span class="va">IRIS_number</span>, <span class="va">Assay</span>, <span class="va">NPX</span>, <span class="va">long_covid</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="va">m3_eff</span><span class="op">[</span>, <span class="va">z</span> <span class="op">:=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/scale.html" class="external-link">scale</a></span><span class="op">(</span><span class="va">NPX</span><span class="op">)</span><span class="op">)</span>, by <span class="op">=</span> <span class="va">Assay</span><span class="op">]</span></span>
 <span><span class="va">iris_eff</span> <span class="op">&lt;-</span> <span class="va">m3_eff</span><span class="op">[</span>, <span class="fu">.</span><span class="op">(</span>iris_effect <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">z</span><span class="op">[</span><span class="va">long_covid</span> <span class="op">==</span> <span class="st">"Yes"</span><span class="op">]</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">-</span></span>

@@ -343,6 +343,20 @@ plot_roc(base, assays = top_assays[1:3], group = "Project",
 
 ![](all_plots_one_dataset_files/figure-html/roc-1.png)
 
+### 6.2b Pathway Mantel links (`plot_pathway_mantel()`)
+
+Spearman rho among the 12 most variable baseline assays. Square colour
+and size are rho, `show_coef = TRUE` prints rho in each cell, and the
+curves are Mantel tests against Gene Ontology, KEGG, Reactome and
+WikiPathways.
+
+``` r
+plot_pathway_mantel(base, top_n = 12, show_coef = TRUE,
+                    permutations = 99, seed = 912)
+```
+
+![](all_plots_one_dataset_files/figure-html/mantel-1.png)
+
 ### 6.3 Pathway / Panel Network (`plot_pathway_network()`) & Circos (`plot_circos()`)
 
 ``` r

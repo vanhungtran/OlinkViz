@@ -119,6 +119,21 @@ Overview](reference/figures/fig_montage.png)](https://vanhungtran.github.io/Olin
 | [![Heatmap](reference/figures/fig_heatmap.png)](https://vanhungtran.github.io/OlinkViz/man/figures/fig_heatmap.png) | [![Corr](reference/figures/fig_corr.png)](https://vanhungtran.github.io/OlinkViz/man/figures/fig_corr.png) |
 | *Top 30 variable proteins, visit annotation* | *Spearman correlations — BeatMG Visit 1* |
 
+### Pathway Mantel links
+
+[![Pathway
+Mantel](reference/figures/fig_pathway_mantel.png)](https://vanhungtran.github.io/OlinkViz/man/figures/fig_pathway_mantel.png)
+
+*[`plot_pathway_mantel()`](https://vanhungtran.github.io/OlinkViz/reference/plot_pathway_mantel.md):
+Spearman rho, with the coefficient printed in each cell, and Mantel
+links to Gene Ontology, KEGG, Reactome and WikiPathways — simulated
+probc, day 85*
+
+``` r
+day85 <- probc[probc$Time == 85, ]
+plot_pathway_mantel(day85, show_coef = TRUE)
+```
+
 ### Single-Protein & Longitudinal Views
 
 | Boxplot | Trajectory |

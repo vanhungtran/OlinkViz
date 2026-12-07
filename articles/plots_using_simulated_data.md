@@ -356,6 +356,15 @@ plot_circos(base, type = "correlation", top_n = 20, r_cutoff = 0.45,
 
 ![](plots_using_simulated_data_files/figure-html/circos-1.png)
 
+### 4.1a Pathway Mantel links (`plot_pathway_mantel()`)
+
+``` r
+plot_pathway_mantel(base, top_n = 12, show_coef = TRUE,
+                    permutations = 99, seed = 912)
+```
+
+![](plots_using_simulated_data_files/figure-html/mantel-1.png)
+
 ### 4.1b Weighted Gene Co-expression Network Analysis (`plot_wgcna()`)
 
 ``` r
