@@ -115,6 +115,8 @@ STRING protein-protein interaction and pathway networks
 
 - [`enrich_pathways()`](https://vanhungtran.github.io/OlinkViz/reference/enrich_pathways.md)
   : Enriched pathways for a set of proteins
+- [`plot_pathway_mantel()`](https://vanhungtran.github.io/OlinkViz/reference/plot_pathway_mantel.md)
+  : Spearman matrix with Mantel links to pathway references
 - [`plot_network()`](https://vanhungtran.github.io/OlinkViz/reference/plot_network.md)
   : STRING protein-protein interaction network
 - [`plot_pathway_network()`](https://vanhungtran.github.io/OlinkViz/reference/plot_pathway_network.md)

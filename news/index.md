@@ -143,6 +143,17 @@ assay that newer Olink panels call CXCL8).
   a “Top Up-regulated Pathways” figure combining a horizontal
   pathway-count bar chart with a bipartite gene–pathway network
   (`ggraph`), coloured by fold change with any themed palette.
+- New
+  [`plot_pathway_mantel()`](https://vanhungtran.github.io/OlinkViz/reference/plot_pathway_mantel.md):
+  an upper-triangle Spearman matrix with a node on each diagonal cell
+  and curved Mantel links from pathway references to each assay. With
+  `sources` left unset the anchors are Gene Ontology (biological
+  process, cellular component and molecular function), KEGG, Reactome
+  and WikiPathways. A reference with no term among the assays is
+  omitted, and every term with at least two of the assays is used unless
+  `max_terms` is set. Pass `sources` or a `pathway_map` for a different
+  set. The pathway distance is Euclidean on the leave-one-out mean NPX
+  (`vegan` is suggested).
 - **Journal-size figures.** Every `plot_*()` function now sizes its text
   and marks from one base size, so a figure can be drawn at its final
   size instead of being shrunk afterwards (which leaves text too small
